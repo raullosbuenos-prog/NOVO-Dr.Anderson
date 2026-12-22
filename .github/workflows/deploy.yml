@@ -29,6 +29,8 @@ jobs:
           fi
           test -f _site/index.html
           touch _site/.nojekyll
+          cp -a site-overrides/. _site/
+          python3 scripts/prepare_site.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
